@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Mis compras{% endblock %}
+
+{% block contenido %}
+<div class="card">
+    <div class="card-header">
+        <h4 class="card-title m-0">Mis compras</h4>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="tabla table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Vehículo</th>
+                        <th>Año</th>
+                        <th>Estado</th>
+                        <th>Imagen</th>
+                        <th class="text-end">Precio pagado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for compra in compras %}
+                    <tr>
+                        <td>{{ compra.fecha|date:"d/m/Y H:i" }}</td>
+                        <td>{{ compra.auto.marca }} {{ compra.auto.modelo }}</td>
+                        <td>{{ compra.auto.anio }}</td>
+                        <td><span class="estado estado-{{ compra.auto.estado }}">{{ compra.auto.get_estado_display }}</span></td>
+                        <td>
+                            {% if compra.auto.imagen %}
+                            <img src="{{ compra.auto.imagen.url }}" alt="{{ compra.auto.marca }} {{ compra.auto.modelo }}" />
+                            {% endif %}
+                        </td>
+                        <td class="text-end">${{ compra.precio_final }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-5">
+                            Aún no has comprado ningún vehículo. <a href="{% url 'autos' %}">Ver vehículos</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

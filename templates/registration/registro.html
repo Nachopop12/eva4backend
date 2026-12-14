@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block titulo %}Crear cuenta{% endblock %}
+
+{% block nav %}{% endblock %}
+{% block pie %}{% endblock %}
+
+{% block contenido %}
+<div class="acceso" style="max-width: 480px;">
+    <a class="marca" href="{% url 'autos' %}">Autos Maipú</a>
+
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Crear cuenta</h4>
+            <p class="subtitulo">Regístrate como cliente para comprar vehículos.</p>
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                {% for campo in formulario %}
+                <div class="campo mb-3">
+                    <label for="{{ campo.id_for_label }}" class="form-label">{{ campo.label }}</label>
+                    {{ campo }}
+                    {% for error in campo.errors %}
+                        <div class="small mt-1" style="color: #d9a7a3;">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-principal mt-2">Registrarme</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="volver">¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a></div>
+</div>
+{% endblock %}

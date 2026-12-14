@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block titulo %}Iniciar sesión{% endblock %}
+
+{% block nav %}{% endblock %}
+{% block pie %}{% endblock %}
+
+{% block contenido %}
+<div class="acceso">
+    <a class="marca" href="{% url 'autos' %}">Autos Maipú</a>
+
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Iniciar sesión</h4>
+            <p class="subtitulo">Ingresa con tu cuenta de cliente.</p>
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger">Usuario o contraseña incorrectos.</div>
+                {% endif %}
+
+                {% for campo in form %}
+                <div class="campo mb-3">
+                    <label for="{{ campo.id_for_label }}" class="form-label">{% if campo.name == 'username' %}Usuario{% else %}Contraseña{% endif %}</label>
+                    {{ campo }}
+                    {% for error in campo.errors %}
+                        <div class="small mt-1" style="color: #d9a7a3;">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <button type="submit" class="btn btn-principal mt-2">Ingresar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="volver">
+        ¿No tienes cuenta? <a href="{% url 'registro' %}">Crear cuenta</a>
+        <br>
+        <a href="{% url 'autos' %}">Ver vehículos</a>
+    </div>
+</div>
+{% endblock %}

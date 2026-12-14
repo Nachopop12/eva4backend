@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inicio{% endblock %}
+
+{% block contenido %}
+<section class="portada">
+    <h1>Autos Maipú</h1>
+    <p>Gestiona los vehículos en venta: agrega nuevos, actualiza sus datos y mantén el inventario al día.</p>
+    <a class="btn btn-principal btn-lg" href="{% url 'autos' %}" role="button">Ver vehículos</a>
+</section>
+{% endblock %}
